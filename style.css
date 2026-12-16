@@ -1,5 +1,17 @@
+:root {
+    --ui-color: #143252;
+}
+
 canvas {
     display: block;
+}
+
+#canvas-parent {
+    width: fit-content;
+    background-color: #308934;
+    padding: 10px;
+    border-radius: 12px;
+    margin: 20px 0;
 }
 
 * {
@@ -17,6 +29,7 @@ html {
     background-color: lightblue;
     border-radius: 10px;
     border: 2px solid #808080;
+    cursor: pointer;
 }
 
 .build_btn:hover {
@@ -29,6 +42,7 @@ html {
     background-color: lightcoral;
     border-radius: 10px;
     border: 2px solid #808080;
+    cursor: pointer;
 }
 
 #demolish_btn:hover {
@@ -41,6 +55,7 @@ html {
     background-color: lightblue;
     border-radius: 10px;
     border: 2px solid #808080;
+    cursor: pointer;
 }
 
 #rotate_btn:hover {
@@ -48,23 +63,25 @@ html {
 }
 
 .button {
-    border: 2px solid #04466D;
+    font-family: Arial, sans-serif;
+    border: 2px solid var(--ui-color);
     background-color: lightgray;
     padding: 10px 20px;
     cursor: pointer;
-    color: #04466D;
+    color: var(--ui-color);
     border-radius: 5px;
+    font-size: 16px;
 }
 
 .button:hover {
-    background-color: #04466D;
+    background-color: var(--ui-color);
     color: white;
 }
 
 .button svg {
     width: 20px;
     height: 20px;
-    fill: #04466D;
+    fill: var(--ui-color);
 }
 
 .button:hover svg {

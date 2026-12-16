@@ -81,7 +81,7 @@
         This project explores the fascinating world of pathfinding. It includes a built-in level editor that lets you design your own maps and watch the algorithm calculate the shortest path between two points. Like any pathfinding system, it works with passable tiles and obstacles, but I wanted to go further. To make things more interesting, I’ve added doors that can be either open or closed. Closed doors act as barriers, and the only way to open them is by using levers. But you’re not limited to simple lever–door connections. Instead, you can design complex conditions for opening doors by wiring levers through logic gates, giving you full control over how the environment behaves. At first glance, this might seem a bit complex, but don’t worry! To help you get started, I’ve included a demo level that showcases all of these features. You can load it into the editor with just one click and see everything in action.
     </p>
 
-    <button id="load_demo" class="button" style="font-size: 16px;"> Load demo </button>
+    <button id="load_demo" class="button"> Load demo </button>
 
     <p>
         Once you’ve loaded a demo level, just click on <b>Run pathfinding</b> below the canvas. The little character will appear on the starting tile and it will automatically find the shortest path to the goal by interacting with the environment along the way. By default, the solution animation plays automatically, but you can use the control buttons to pause, step forward/backward, or replay the path. When you’re done, click on <b>Cancel</b> to return to editor mode. One last tip before your level design journey begans: don’t forget to export your level before running the pathfinding algorithm.
@@ -138,16 +138,16 @@
                 </svg>
             </button>
 
-            <button id="cancel" class="button" style="font-size: 16px;"> Cancel </button>
+            <button id="cancel" class="button"> Cancel </button>
 
         </div>
     </div>
 
-    <div id="canvas-parent" style="margin-top: 20px;margin-bottom: 20px;"></div>
+    <div id="canvas-parent"></div>
 
-    <button id="export_level" class="button" style="font-size: 16px;"> Export </button>
+    <button id="export_level" class="button"> Export </button>
 
-    <button id="solve_level" class="button" style="font-size: 16px;"> Run pathfinding </button>
+    <button id="solve_level" class="button"> Run pathfinding </button>
 
 </body>
 
