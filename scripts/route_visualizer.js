@@ -67,6 +67,15 @@ class RouteVisualizer {
 
         if (Editor.solution.index == Editor.solution.path.length || Editor.solution.index < 0) {
             Editor.solution.index -= direction;
+
+            if (Editor.solution.interval != null) {
+                clearInterval(Editor.solution.interval);
+                Editor.solution.interval = null;
+
+                document.getElementById("play").style.display = "block";
+                document.getElementById("stop").style.display = "none";
+            }
+
             return;
         }
 

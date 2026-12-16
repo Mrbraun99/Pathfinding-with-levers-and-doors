@@ -85,17 +85,17 @@ class CircuitEvaluator {
             switch (core[i].tile) {
                 case Tile.AND_GATE:
                     {
-                        core[i] = inputs.every(state => state == State.ON) ? State.ON : State.OFF;
+                        core[i] = inputs.length == 0 ? State.OFF : inputs.every(state => state == State.ON) ? State.ON : State.OFF;
                         break;
                     }
                 case Tile.OR_GATE:
                     {
-                        core[i] = inputs.some(state => state == State.ON) ? State.ON : State.OFF;
+                        core[i] = inputs.length == 0 ? State.OFF : inputs.some(state => state == State.ON) ? State.ON : State.OFF;
                         break;
                     }
                 case Tile.NOT_GATE:
                     {
-                        core[i] = State.change(inputs[0]);
+                        core[i] = inputs.length == 0 ? State.ON : State.change(inputs[0]);
                         break;
                     }
             }

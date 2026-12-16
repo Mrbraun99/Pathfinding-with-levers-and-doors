@@ -82,7 +82,8 @@ function setup() {
 
     canvas.drop((file) => {
         if ([EditorMode.DEFAULT, EditorMode.BUILD, EditorMode.DEMOLISH, EditorMode.ROTATE].includes(Editor.mode)) {
-            Level.import(file.data);
+            const data = typeof file.data === "string" ? JSON.parse(file.data) : file.data;
+            Level.import(data);
         }
     });
 

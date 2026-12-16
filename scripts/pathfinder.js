@@ -20,6 +20,8 @@ class Pathfinder {
         while (!heap.isEmpty()) {
             const node = heap.pop();
 
+            if (!node.valid) continue;
+
             if (node.pos == dst) {
                 const path = [];
                 let current = node;
@@ -32,7 +34,6 @@ class Pathfinder {
                 return [src, ...path];
             }
 
-            if (!node.valid) continue;
             node.visited = true;
 
             if (levers.has(node.pos)) {
@@ -43,8 +44,8 @@ class Pathfinder {
                 if (!visited.has(node.pos + "|" + next_state)) {
                     visited.add(node.pos + "|" + next_state);
 
-                    const next_word = new World(graph, node, evaluator, next_state);
-                    heap.insert(next_word.nodes[node.pos]);
+                    const next_world = new World(graph, node, evaluator, next_state);
+                    heap.insert(next_world.nodes[node.pos]);
                 }
             }
 

@@ -1,5 +1,5 @@
 class Level {
-    static grid = [...Array(LEVEL_SIZE.y)].map(e => Array(LEVEL_SIZE.x).fill(null));
+    static grid = FnLib.Array2D.create(LEVEL_SIZE, null);
     static src = { x: 0, y: 0 };
     static dst = { x: 1, y: 0 };
     static circuit = new Circuit();
@@ -123,13 +123,15 @@ class Level {
 
         for (const src of [Level.src.x + "," + Level.src.y, ...checkpoints]) {
             const nodes = {};
-            for (const pos of Object.keys(tile_graph)) nodes[pos] = {
-                "pos": pos,
-                "distance": Infinity,
-                "visited": false,
-                "valid": true,
-                "parent": null
-            };
+            for (const pos of Object.keys(tile_graph)) {
+                nodes[pos] = {
+                    "pos": pos,
+                    "distance": Infinity,
+                    "visited": false,
+                    "valid": true,
+                    "parent": null
+                };
+            }
 
             nodes[src].distance = 0;
 

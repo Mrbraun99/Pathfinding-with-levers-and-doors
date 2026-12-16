@@ -28,7 +28,9 @@ class Circuit {
             while (queue.length > 0) {
                 const entity = queue.shift();
 
-                if (entity == gate) return true;
+                if (entity == gate) {
+                    return true;
+                }
 
                 if (visited.has(entity)) continue;
                 visited.add(entity);
@@ -111,14 +113,7 @@ class Circuit {
             }
 
             const center = { x: (gate.pos.x + 0.5) * TILE_SIZE, y: (gate.pos.y + 0.5) * TILE_SIZE };
-            const half_size = TILE_SIZE * 0.8 / 2;
-
-            const corners = [
-                { x: center.x - half_size, y: center.y - half_size },
-                { x: center.x + half_size, y: center.y - half_size },
-                { x: center.x + half_size, y: center.y + half_size },
-                { x: center.x - half_size, y: center.y + half_size }
-            ]
+            const rect_size = { x: TILE_SIZE * 0.8, y: TILE_SIZE * 0.8 };
 
             const cost_values = {};
             for (const rotation of [0, 90, 180, 270]) {
@@ -138,7 +133,7 @@ class Circuit {
                 }
 
                 for (const l of [...connections.inputs.wires, ...connections.outputs.wires]) {
-                    const intersections = Intersection.rectline(corners, l);
+                    const intersections = Intersection.rect(center, rect_size).line(l.p1, l.p2, true);
 
                     if (intersections.length == 2) {
                         cost_values[rotation] += Math.pow(intersections[0].x - intersections[1].x, 2) + Math.pow(intersections[0].y - intersections[1].y, 2);
@@ -147,9 +142,7 @@ class Circuit {
 
                 for (const l1 of connections.inputs.wires) {
                     for (const l2 of connections.outputs.wires) {
-                        const intersection = Intersection.lineline(l1, l2);
-
-                        if (intersection) {
+                        if (Intersection.line(l1.p1, l1.p2).line(l2.p1, l2.p2)) {
                             cost_values[rotation] += Math.pow(TILE_SIZE, 4);
                         }
                     }

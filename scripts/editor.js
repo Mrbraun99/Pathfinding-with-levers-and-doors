@@ -9,10 +9,12 @@ class Editor {
     static solution = null;
 
     static mousePressed(event) {
-        if (Editor.active_button != null) return;
+        if (Editor.active_button != null) {
+            return;
+        }
 
         Editor.active_button = event.button;
-        Editor.click_position = (mouseX >= 0 && mouseX <= width && mouseY >= 0 && mouseY <= height) ? { x: floor(mouseX / TILE_SIZE), y: floor(mouseY / TILE_SIZE) } : null;
+        Editor.click_position = (mouseX >= 0 && mouseX < width && mouseY >= 0 && mouseY < height) ? { x: floor(mouseX / TILE_SIZE), y: floor(mouseY / TILE_SIZE) } : null;
         Editor.dragged = false;
 
         switch (Editor.active_button) {
@@ -31,7 +33,9 @@ class Editor {
     }
 
     static mouseReleased(event) {
-        if (event.button != Editor.active_button) return;
+        if (event.button != Editor.active_button) {
+            return;
+        }
 
         switch (Editor.active_button) {
             case MOUSE_BUTTON.LEFT:
@@ -64,8 +68,12 @@ class Editor {
             line(src.x, src.y, mouseX, mouseY);
         }
 
-        if (Editor.active_button == null) return;
-        if (!(mouseX >= 0 && mouseX <= width && mouseY >= 0 && mouseY <= height)) return;
+        if (Editor.active_button == null) {
+            return;
+        }
+        if (!(mouseX >= 0 && mouseX < width && mouseY >= 0 && mouseY < height)) {
+            return;
+        }
 
         if (Editor.click_position && !(floor(mouseX / TILE_SIZE) == Editor.click_position.x && floor(mouseY / TILE_SIZE) == Editor.click_position.y)) {
             Editor.dragged = true;
@@ -100,11 +108,16 @@ class Editor {
             Editor.selected_entity = Level.circuit.entities.find(entity => entity.pos.x == Editor.click_position.x && entity.pos.y == Editor.click_position.y);
             return;
         }
+
+        if (Editor.click_position && (Editor.mode == EditorMode.BUILD || Editor.mode == EditorMode.DEMOLISH)) {
+            Editor.mouseDraggedL(mx, my);
+            return;
+        }
     }
 
     static mousePressedR(mx, my) {
         if (Editor.mode == EditorMode.WIREING) {
-            const entity = Level.circuit.entities.find(entity => entity.tile != Tile.LEVER && entity.pos.x == Editor.click_position.x && entity.pos.y == Editor.click_position.y);
+            const entity = Editor.click_position ? Level.circuit.entities.find(entity => entity.tile != Tile.LEVER && entity.pos.x == Editor.click_position.x && entity.pos.y == Editor.click_position.y) : null;
 
             if (entity) {
                 const predecessor = Level.circuit.entities.find(entity => entity.pos.x == Editor.wire_src.x && entity.pos.y == Editor.wire_src.y);
@@ -164,7 +177,7 @@ class Editor {
             return;
         }
 
-        if (Editor.mode == EditorMode.DEFAULT) {
+        if (Editor.mode == EditorMode.DEFAULT && Editor.click_position) {
             const entity = Level.circuit.entities.find(entity => entity.tile != Tile.DOOR && entity.pos.x == Editor.click_position.x && entity.pos.y == Editor.click_position.y);
 
             if (entity) {
@@ -185,6 +198,7 @@ class Editor {
                 case Tile.WALL:
                     {
                         if ((Level.src.x == mx && Level.src.y == my) || (Level.dst.x == mx && Level.dst.y == my)) break;
+                        if (Level.circuit.entities.find(entity => entity.pos.x == mx && entity.pos.y == my)) break;
 
                         Level.grid[my][mx] = Tile.WALL;
                         break;
@@ -196,7 +210,7 @@ class Editor {
                 case Tile.DOOR:
                     {
                         if ((Level.src.x == mx && Level.src.y == my) || (Level.dst.x == mx && Level.dst.y == my)) break;
-                        if (Level.circuit.entities.find(entity => entity.pos.x == mx && entity.pos.y == my)) break;
+                        if (Level.grid[my][mx] != null || Level.circuit.entities.find(entity => entity.pos.x == mx && entity.pos.y == my)) break;
 
                         const entity = {
                             "pos": { x: mx, y: my },
@@ -243,13 +257,14 @@ class Editor {
 
                 Level.circuit.entities = Level.circuit.entities.filter(entity => entity != remove_entity);
                 Level.circuit.evaluate();
+                Level.circuit.prettify();
             }
 
             Level.grid[my][mx] = null;
         }
 
         if (Editor.mode == EditorMode.DEFAULT && Editor.selected_entity != null) {
-            if (Level.circuit.entities.find(entity => entity.pos.x == mx && entity.pos.y == my) == null && !((Level.src.x == mx && Level.src.y == my) || (Level.dst.x == mx && Level.dst.y == my))) {
+            if (Level.grid[my][mx] == null && Level.circuit.entities.find(entity => entity.pos.x == mx && entity.pos.y == my) == null && !((Level.src.x == mx && Level.src.y == my) || (Level.dst.x == mx && Level.dst.y == my))) {
                 let x = Editor.selected_entity.pos.x;
                 let y = Editor.selected_entity.pos.y;
 
