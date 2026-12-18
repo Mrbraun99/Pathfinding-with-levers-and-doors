@@ -167,6 +167,17 @@ class Editor {
 
             Editor.wire_src = null;
             Editor.mode = EditorMode.DEFAULT;
+
+            document.getElementById("load_demo").disabled = false;
+            document.getElementById("export_level").disabled = false;
+            document.getElementById("solve_level").disabled = false;
+            document.getElementById("demolish_btn").disabled = false;
+            document.getElementById("rotate_btn").disabled = false;
+
+            for (const btn of document.getElementsByClassName("build_btn")) {
+                btn.disabled = false;
+            }
+
             return
         }
 
@@ -182,6 +193,16 @@ class Editor {
 
             if (entity) {
                 Editor.mode = EditorMode.WIREING;
+
+                document.getElementById("load_demo").disabled = true;
+                document.getElementById("export_level").disabled = true;
+                document.getElementById("solve_level").disabled = true;
+                document.getElementById("demolish_btn").disabled = true;
+                document.getElementById("rotate_btn").disabled = true;
+
+                for (const btn of document.getElementsByClassName("build_btn")) {
+                    btn.disabled = true;
+                }
 
                 const offset = entity.tile == Tile.LEVER ? { x: 0, y: 0 } : WIRE_SRC_OFFSET[entity.rotation];
 

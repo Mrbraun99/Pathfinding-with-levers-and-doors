@@ -24,6 +24,9 @@ class RouteVisualizer {
             document.getElementById("animation_tools").style.display = "none";
             document.getElementById("play").style.display = "none";
             document.getElementById("stop").style.display = "block";
+            document.getElementById("load_demo").disabled = false;
+            document.getElementById("export_level").disabled = false;
+            document.getElementById("solve_level").disabled = false;
         });
 
         select("#replay").mousePressed(() => {

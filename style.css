@@ -32,7 +32,7 @@ html {
     cursor: pointer;
 }
 
-.build_btn:hover {
+.build_btn:hover:not(:disabled) {
     background-color: lightskyblue;
 }
 
@@ -45,7 +45,7 @@ html {
     cursor: pointer;
 }
 
-#demolish_btn:hover {
+#demolish_btn:hover:not(:disabled) {
     background-color: indianred;
 }
 
@@ -58,8 +58,15 @@ html {
     cursor: pointer;
 }
 
-#rotate_btn:hover {
+#rotate_btn:hover:not(:disabled) {
     background-color: lightskyblue;
+}
+
+.build_btn:disabled,
+#demolish_btn:disabled,
+#rotate_btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .button {
@@ -73,9 +80,14 @@ html {
     font-size: 16px;
 }
 
-.button:hover {
+.button:hover:not(:disabled) {
     background-color: var(--ui-color);
     color: white;
+}
+
+.button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .button svg {
@@ -84,7 +96,7 @@ html {
     fill: var(--ui-color);
 }
 
-.button:hover svg {
+.button:hover:not(:disabled) svg {
     fill: white;
 }
 

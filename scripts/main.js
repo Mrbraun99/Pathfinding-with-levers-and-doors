@@ -74,10 +74,8 @@ function preload() {
 function setup() {
     const canvas = createCanvas(LEVEL_SIZE.x * TILE_SIZE, LEVEL_SIZE.y * TILE_SIZE).parent("#canvas-parent");
 
-    select("#load_demo").mousePressed(() => {
-        if ([EditorMode.DEFAULT, EditorMode.BUILD, EditorMode.DEMOLISH, EditorMode.ROTATE].includes(Editor.mode)) {
-            loadJSON("assets/demo.json", (data) => Level.import(data));
-        }
+    document.getElementById("load_demo").addEventListener("click", () => {
+        loadJSON("assets/demo.json", (data) => Level.import(data));
     });
 
     canvas.drop((file) => {
@@ -89,56 +87,49 @@ function setup() {
 
     for (const build_btn of document.getElementsByClassName("build_btn")) {
         build_btn.addEventListener("click", () => {
-            if ([EditorMode.DEFAULT, EditorMode.BUILD, EditorMode.DEMOLISH, EditorMode.ROTATE].includes(Editor.mode)) {
-                Editor.mode = EditorMode.BUILD;
-                Editor.selected_tile = build_btn.getAttribute("data-tile");
-            }
+            Editor.mode = EditorMode.BUILD;
+            Editor.selected_tile = build_btn.getAttribute("data-tile");
         });
     }
 
-    select("#demolish_btn").mousePressed(() => {
-        if ([EditorMode.DEFAULT, EditorMode.BUILD, EditorMode.ROTATE].includes(Editor.mode)) {
-            Editor.mode = EditorMode.DEMOLISH;
-        }
+    document.getElementById("demolish_btn").addEventListener("click", () => {
+        Editor.mode = EditorMode.DEMOLISH;
     });
 
-    select("#rotate_btn").mousePressed(() => {
-        if ([EditorMode.DEFAULT, EditorMode.BUILD, EditorMode.DEMOLISH].includes(Editor.mode)) {
-            Editor.mode = EditorMode.ROTATE;
-        }
+    document.getElementById("rotate_btn").addEventListener("click", () => {
+        Editor.mode = EditorMode.ROTATE;
     });
 
-    select("#export_level").mousePressed(() => {
-        if ([EditorMode.DEFAULT, EditorMode.BUILD, EditorMode.DEMOLISH, EditorMode.ROTATE].includes(Editor.mode)) {
-            Level.export();
-        }
+    document.getElementById("export_level").addEventListener("click", () => {
+        Level.export();
     });
 
-    select("#solve_level").mousePressed(() => {
-        if ([EditorMode.DEFAULT, EditorMode.BUILD, EditorMode.DEMOLISH, EditorMode.ROTATE].includes(Editor.mode)) {
-            const path = Pathfinder.search();
+    document.getElementById("solve_level").addEventListener("click", () => {
+        const path = Pathfinder.search();
 
-            if (path != null) {
-                Editor.mode = EditorMode.VISUALIZATION;
+        if (path != null) {
+            Editor.mode = EditorMode.VISUALIZATION;
 
-                document.getElementById("editor_tools").style.display = "none";
-                document.getElementById("animation_tools").style.display = "flex";
+            document.getElementById("editor_tools").style.display = "none";
+            document.getElementById("animation_tools").style.display = "flex";
+            document.getElementById("load_demo").disabled = true;
+            document.getElementById("export_level").disabled = true;
+            document.getElementById("solve_level").disabled = true;
 
-                const levers = Level.circuit.entities.filter(entity => entity.tile === Tile.LEVER);
+            const levers = Level.circuit.entities.filter(entity => entity.tile === Tile.LEVER);
 
-                Editor.solution = {
-                    "levers": Object.fromEntries(levers.map(lever => [lever.pos.x + "," + lever.pos.y, lever.state])),
-                    "path": path,
-                    "index": 0,
-                    "player": Level.src.x + "," + Level.src.y,
-                    "interval": setInterval(() => { RouteVisualizer.step(Step.FORWARD) }, 300)
-                };
+            Editor.solution = {
+                "levers": Object.fromEntries(levers.map(lever => [lever.pos.x + "," + lever.pos.y, lever.state])),
+                "path": path,
+                "index": 0,
+                "player": Level.src.x + "," + Level.src.y,
+                "interval": setInterval(() => { RouteVisualizer.step(Step.FORWARD) }, 300)
+            };
 
-                return;
-            }
-
-            alert("No solution was found");
+            return;
         }
+
+        alert("No solution was found");
     });
 
     RouteVisualizer.setupControls();
